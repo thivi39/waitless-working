@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Display | Waitless</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-page="display">
+  <main class="token-hero">
+    <section class="display-board" id="displayBoard">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+        <a class="logo" href="/business/dashboard.html"><span class="logo-mark">W</span><span id="displayBusiness">Waitless Display</span></a>
+        <div class="toolbar">
+          <span class="badge success">Live</span>
+          <a class="btn ghost" style="color:white;border-color:rgba(255,255,255,.25)" href="/business/dashboard.html">Back to business</a>
+        </div>
+      </div>
+      <div class="display-card">
+        <span class="badge warning">Now calling</span>
+        <div class="display-token" id="displayCurrentToken">---</div>
+        <h2 id="displayCounter">Waiting for next call</h2>
+      </div>
+      <div class="display-grid">
+        <div class="display-card">
+          <h3>Waiting</h3>
+          <div class="display-token" style="font-size:4rem" id="displayWaiting">0</div>
+        </div>
+        <div class="display-card" style="grid-column:span 2">
+          <h3>Recently called</h3>
+          <div id="calledList" class="grid two"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-functions.js"></script>
+  <script src="/js/config/firebase-config.js"></script>
+  <script src="/js/waitless-core.js"></script>
+  <script src="/js/waitless-pages.js"></script>
+</body>
+</html>

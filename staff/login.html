@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Waitless</title><link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-page="login">
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <a class="logo" href="/"><span class="logo-mark">W</span><span>Waitless</span></a>
+      <div><span class="eyebrow" style="background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:white"><span class="pulse"></span> Existing Firebase project connected</span><h1 style="font-size:clamp(2.6rem,5vw,5rem)">A smoother way to run your queue.</h1><p>Login as superadmin, business owner, staff, or customer. Business registrations go to pending approval first.</p></div>
+      <p>Project: waitless-firebase</p>
+    </section>
+    <section class="auth-panel">
+      <div class="form-card">
+        <div class="tabs"><button class="tab active" data-tab-target="login">Login</button><button class="tab" data-tab-target="business">Business register</button><button class="tab" data-tab-target="customer">Customer register</button></div>
+        <div class="page active" data-tab-panel="login">
+          <h2>Welcome back</h2><p>Use the account already created in Firebase Authentication.</p>
+          <form id="loginForm" class="form-grid"><div class="notice error hidden" data-form-error></div><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="btn primary" type="submit">Login</button></form>
+        </div>
+        <div class="page" data-tab-panel="business">
+          <h2>Register business</h2><p>The superadmin must approve the business before dashboard access.</p>
+          <form id="businessRegisterForm" class="form-grid"><div class="notice error hidden" data-form-error></div><div class="split"><label>Owner name<input name="ownerName" required></label><label>Business name<input name="businessName" required></label></div><div class="split"><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone"></label></div><label>Address<input name="address"></label><div class="split"><label>Token prefix<input name="prefix" maxlength="6" placeholder="LAB"></label><label>Password<input name="password" type="password" minlength="6" required></label></div><button class="btn primary" type="submit">Create pending business</button></form>
+        </div>
+        <div class="page" data-tab-panel="customer">
+          <h2>Customer account</h2><p>Create an account to join queues and track tokens.</p>
+          <form id="customerRegisterForm" class="form-grid"><div class="notice error hidden" data-form-error></div><label>Name<input name="name" required></label><div class="split"><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone" required></label></div><label>Password<input name="password" type="password" minlength="6" required></label><button class="btn primary" type="submit">Create customer account</button></form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-functions.js"></script><script src="/js/config/firebase-config.js"></script><script src="/js/waitless-core.js"></script><script src="/js/waitless-pages.js"></script>
+</body>
+</html>

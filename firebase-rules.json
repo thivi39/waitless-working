@@ -1,0 +1,134 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      ".read": "auth != null && auth.token.superadmin === true",
+      ".indexOn": ["role", "status", "organizationId", "createdAt"],
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.superadmin === true || (root.child('users').child(auth.uid).child('role').val() === 'staff' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('users').child(auth.uid).child('organizationId').val() === $uid))",
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && (newData.child('role').val() === 'business_owner' || newData.child('role').val() === 'customer') && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'approved') && newData.child('uid').val() === auth.uid",
+        "role": { ".write": "auth != null && auth.token.superadmin === true && newData.val() === 'business_owner'" },
+        "status": { ".write": "auth != null && auth.token.superadmin === true && (newData.val() === 'pending' || newData.val() === 'approved' || newData.val() === 'rejected' || newData.val() === 'suspended')" },
+        "organizationId": { ".write": "auth != null && auth.token.superadmin === true && newData.val() === $uid" },
+        "email": { ".write": "auth != null && auth.uid === $uid && newData.val() === auth.token.email" },
+        "name": { ".write": "auth != null && auth.uid === $uid && newData.isString()" },
+        "updatedAt": { ".write": "auth != null && (auth.uid === $uid || auth.token.superadmin === true)" },
+        "profile": {
+          ".write": "auth != null && auth.uid === $uid && (data.parent().child('role').val() === 'business_owner' || data.parent().child('role').val() === 'approved')"
+        },
+        "settings": {
+          ".write": "auth != null && auth.uid === $uid && (data.parent().child('status').val() === 'approved' || data.parent().child('role').val() === 'approved')"
+        },
+        "services": {
+          ".write": "auth != null && auth.uid === $uid && (data.parent().child('status').val() === 'approved' || data.parent().child('role').val() === 'approved')"
+        },
+        "counters": {
+          ".write": "auth != null && auth.uid === $uid && (data.parent().child('status').val() === 'approved' || data.parent().child('role').val() === 'approved')"
+        },
+        "assignments": {
+          ".write": "auth != null && auth.uid === $uid && (data.parent().child('status').val() === 'approved' || data.parent().child('role').val() === 'approved')"
+        },
+        "kiosks": {
+          ".write": "auth != null && auth.uid === $uid && (data.parent().child('status').val() === 'approved' || data.parent().child('role').val() === 'approved')"
+        },
+        "queue": {
+          ".read": "auth != null && (auth.uid === $uid || (root.child('users').child(auth.uid).child('role').val() === 'staff' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('users').child(auth.uid).child('organizationId').val() === $uid))",
+          ".write": false,
+          ".indexOn": ["status", "createdAt", "timestamp"]
+        },
+        "tokens": { ".write": false },
+        "kioskActivity": { ".write": false },
+        "systemCounters": { ".write": false }
+      }
+    },
+
+    "organizations": {
+      ".read": "auth != null && auth.token.superadmin === true",
+      "$orgId": {
+        ".read": "auth != null && (auth.token.superadmin === true || data.child('ownerUid').val() === auth.uid || (root.child('users').child(auth.uid).child('role').val() === 'staff' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('users').child(auth.uid).child('organizationId').val() === $orgId))",
+        ".write": "auth != null && auth.uid === $orgId && !data.exists() && newData.child('ownerUid').val() === auth.uid && newData.child('status').val() === 'pending'",
+        "ownerUid": { ".write": "auth != null && auth.token.superadmin === true && newData.val() === $orgId" },
+        "status": { ".write": "auth != null && auth.token.superadmin === true && (newData.val() === 'pending' || newData.val() === 'approved' || newData.val() === 'rejected' || newData.val() === 'suspended')" },
+        "updatedAt": { ".write": "auth != null && auth.token.superadmin === true" },
+        "profile": {
+          ".write": "auth != null && data.parent().child('ownerUid').val() === auth.uid && data.parent().child('status').val() === 'approved'"
+        },
+        "settings": {
+          ".write": "auth != null && data.parent().child('ownerUid').val() === auth.uid && data.parent().child('status').val() === 'approved'"
+        },
+        "services": {
+          ".write": "auth != null && data.parent().child('ownerUid').val() === auth.uid && data.parent().child('status').val() === 'approved'"
+        },
+        "counters": {
+          ".write": "auth != null && data.parent().child('ownerUid').val() === auth.uid && data.parent().child('status').val() === 'approved'"
+        },
+        "assignments": {
+          ".write": "auth != null && data.parent().child('ownerUid').val() === auth.uid && data.parent().child('status').val() === 'approved'"
+        },
+        "kiosks": {
+          ".write": "auth != null && data.parent().child('ownerUid').val() === auth.uid && data.parent().child('status').val() === 'approved'"
+        },
+        "queue": { ".write": false },
+        "activity": { ".write": false },
+        "systemCounters": { ".write": false }
+      }
+    },
+
+    "customers": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.superadmin === true)",
+        ".write": "auth != null && auth.uid === $uid && newData.child('uid').val() === auth.uid && newData.child('email').val() === auth.token.email",
+        ".validate": "newData.hasChildren(['uid','name','phone','email','createdAt','updatedAt'])"
+      }
+    },
+
+    "staff": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.superadmin === true || (root.child('users').child(auth.uid).child('role').val() === 'business_owner' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('users').child(auth.uid).child('organizationId').val() === data.child('organizationId').val()))",
+        ".write": false
+      }
+    },
+
+    "customerTokens": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.superadmin === true)",
+        ".write": false
+      }
+    },
+
+    "appuser": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.superadmin === true)",
+        ".write": "auth != null && auth.uid === $uid && newData.child('uid').val() === auth.uid"
+      }
+    },
+
+    "appuserTokens": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.superadmin === true)",
+        ".write": false
+      }
+    },
+
+    "appuserPhones": { ".read": false, ".write": false },
+    "kioskCredentials": { ".read": false, ".write": false },
+    "kioskSessions": { ".read": false, ".write": false },
+    "kioskUsers": { ".read": false, ".write": false },
+
+    "publicOrganizations": {
+      ".read": true,
+      ".write": false,
+      "$orgId": {
+        ".validate": "!newData.exists() || newData.child('meta').child('status').val() === 'approved'"
+      }
+    },
+
+    "auditLogs": {
+      ".read": "auth != null && auth.token.superadmin === true",
+      ".write": "auth != null && auth.token.superadmin === true",
+      ".indexOn": ["createdAt", "eventType", "actorUid"]
+    }
+  }
+}

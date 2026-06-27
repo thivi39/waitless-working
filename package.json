@@ -1,0 +1,21 @@
+{
+  "name": "waitless-redesigned-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Full-screen website style Waitless queue management system using the waitless-firebase Firebase project.",
+  "scripts": {
+    "set-superadmin": "node scripts/set-superadmin.js",
+    "functions:install": "npm --prefix functions install",
+    "test:syntax": "node scripts/check-syntax.js",
+    "test:links": "node scripts/check-links.js",
+    "test": "npm run test:syntax && npm run test:links",
+    "emulators": "firebase emulators:start",
+    "deploy": "firebase deploy"
+  },
+  "devDependencies": {
+    "firebase-tools": "^14.8.0"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

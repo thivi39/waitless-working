@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waitless New | Queue management website</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <a class="logo" href="/"><span class="logo-mark">W</span><span>Waitless</span></a>
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#flow">Flow</a>
+        <a href="#previews">Previews</a>
+        <a href="/customer/index.html">Find business</a>
+        <a href="/auth/login.html" class="btn primary">Login / Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <span class="eyebrow"><span class="pulse"></span> Full-screen queue management website</span>
+        <h1>Manage queues<br>without crowding<br>your counter.</h1>
+        <p class="hero-copy">Waitless is redesigned as a complete website experience for businesses, customers, staff, kiosks, public displays, and superadmins. It keeps your existing Firebase project but replaces the flow with a cleaner, smoother interface.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/auth/login.html">Start using Waitless</a>
+          <a class="btn ghost" href="/display/counter-display.html">Open display screen</a>
+        </div>
+      </div>
+      <div class="browser-frame" aria-hidden="true">
+        <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock-dashboard">
+          <div class="mock-side"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="mock-main">
+            <div class="mock-stats"><div class="mock-card"><small>Waiting</small><strong>24</strong></div><div class="mock-card"><small>Serving</small><strong>06</strong></div><div class="mock-card"><small>Services</small><strong>12</strong></div></div>
+            <div class="mock-table"><div class="mock-row"></div><div class="mock-row"></div><div class="mock-row"></div><div class="mock-row"></div><div class="mock-row"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2>One website. Every role connected.</h2>
+        <p>The new structure uses full-width dashboards, clear navigation, and real-time Firebase updates.</p>
+        <div class="grid three" style="margin-top:24px">
+          <article class="card"><span class="badge">Business</span><h3>Operate queues</h3><p>Create services, counters, staff, kiosks, and settings from one dashboard.</p></article>
+          <article class="card"><span class="badge">Customer</span><h3>Join remotely</h3><p>Customers can select approved businesses, join a service queue, and track tokens live.</p></article>
+          <article class="card"><span class="badge">Admin</span><h3>Approve safely</h3><p>Superadmins approve, reject, suspend, and reactivate businesses using Cloud Functions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="flow">
+      <div class="container grid two">
+        <div class="card metric"><span class="badge success">Firebase updated</span><span class="value">Live</span><p>Project ID is <strong>waitless-firebase</strong> with the Asia Southeast Realtime Database.</p></div>
+        <div class="card metric"><span class="badge">Website UI</span><span class="value">100%</span><p>Pages are redesigned to use full screen width like a real business website, not a small app layout.</p></div>
+      </div>
+    </section>
+    <section class="section" id="previews">
+      <div class="container">
+        <span class="eyebrow"><span class="pulse"></span> Full-screen previews</span>
+        <h2>Open every Waitless page as a full website screen.</h2>
+        <p>Each role has a direct preview entry so the system can be reviewed page by page without digging through the dashboard first.</p>
+        <div class="preview-wall">
+          <article class="preview-card wide">
+            <div><span class="badge success">Public</span><h3>Customer website</h3><p>Business discovery, queue joining, and token tracking.</p></div>
+            <div class="toolbar"><a class="btn" href="/customer/index.html">Find business</a><a class="btn" href="/customer/track.html">Track token</a></div>
+          </article>
+          <article class="preview-card">
+            <div><span class="badge">Access</span><h3>Login and registration</h3><p>Unified entry for business owners, customers, staff, and admins.</p></div>
+            <a class="btn" href="/auth/login.html">Open preview</a>
+          </article>
+          <article class="preview-card">
+            <div><span class="badge warning">Admin</span><h3>Control center</h3><p>Approvals, organizations, users, and audit logs.</p></div>
+            <a class="btn" href="/admin/dashboard.html">Open preview</a>
+          </article>
+          <article class="preview-card wide">
+            <div><span class="badge success">Business</span><h3>Operations website</h3><p>Queue, services, counters, staff, kiosks, settings, and reporting views.</p></div>
+            <div class="toolbar"><a class="btn" href="/business/dashboard.html">Dashboard</a><a class="btn" href="/business/settings.html">Settings</a><a class="btn" href="/business/reports.html">Reports</a></div>
+          </article>
+          <article class="preview-card compact">
+            <div><span class="badge">Staff</span><h3>Counter console</h3><p>Call, serve, complete, or skip tokens.</p></div>
+            <a class="btn" href="/staff/counter.html">Open preview</a>
+          </article>
+          <article class="preview-card compact">
+            <div><span class="badge warning">Kiosk</span><h3>Walk-in kiosk</h3><p>PIN login and service selection for on-site customers.</p></div>
+            <a class="btn" href="/kiosk/login.html">Open preview</a>
+          </article>
+          <article class="preview-card compact">
+            <div><span class="badge success">Display</span><h3>Live display</h3><p>Full-screen counter board for waiting rooms.</p></div>
+            <a class="btn" href="/display/counter-display.html">Open preview</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container">Waitless redesigned website &middot; Firebase Auth &middot; Realtime Database &middot; Cloud Functions</div></footer>
+</body>
+</html>
+
